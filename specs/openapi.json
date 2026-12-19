@@ -61499,6 +61499,99 @@
         }
       }
     },
+    "/api/context/identity": {
+      "get": {
+        "tags": [
+          "context"
+        ],
+        "operationId": "context.identity",
+        "parameters": [],
+        "security": [
+          {
+            "oauth": [
+              "executor"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "userId": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "email": {
+                      "type": "string"
+                    },
+                    "organization": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "slug": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "userId",
+                    "email",
+                    "organization",
+                    "slug"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "RequestInvalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your current membership or role does not allow this action in this organization. Check that you’re using the right account and organization. Copy the fix prompt into your agent to investigate the missing access.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OrganizationForbiddenEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Read the user and organization that authorized this OAuth client."
+      }
+    },
     "/api/context/revoke": {
       "post": {
         "tags": [
