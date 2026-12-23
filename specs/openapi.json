@@ -53049,11 +53049,18 @@
             }
           },
           "400": {
-            "description": "RequestInvalid",
+            "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab. | RequestInvalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RequestInvalidEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -53085,8 +53092,68 @@
               }
             }
           },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app. | The requested account could not be found. Close this form and select an available account, or start a new connection. | Executor could not find the requested version for this app. Reload the app to use its current version. If this continues, check Versions. | AppDataNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The app has no active version to load. Open Source and deploy the app before using its tools or accounts. | AccountRequired | OAuthReconnectRequired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountRequiredEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "AccountSelectionInvalid | AppDataFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataFailedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "500": {
-            "description": "Error",
+            "description": "StorageError | CredentialsError",
             "content": {
               "application/json": {
                 "schema": {
@@ -53096,41 +53163,18 @@
                     },
                     {
                       "$ref": "#/components/schemas/CredentialsErrorEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataFailedEncoded"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "OAuthRenewalFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
                 }
               }
             }
@@ -53249,11 +53293,18 @@
             }
           },
           "400": {
-            "description": "RequestInvalid",
+            "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab. | RequestInvalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RequestInvalidEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -53285,8 +53336,68 @@
               }
             }
           },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app. | The requested account could not be found. Close this form and select an available account, or start a new connection. | Executor could not find the requested version for this app. Reload the app to use its current version. If this continues, check Versions. | AppDataNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The app has no active version to load. Open Source and deploy the app before using its tools or accounts. | AccountRequired | OAuthReconnectRequired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountRequiredEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "AccountSelectionInvalid | AppDataFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataFailedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "500": {
-            "description": "Error",
+            "description": "StorageError | CredentialsError",
             "content": {
               "application/json": {
                 "schema": {
@@ -53296,41 +53407,18 @@
                     },
                     {
                       "$ref": "#/components/schemas/CredentialsErrorEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataFailedEncoded"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "OAuthRenewalFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
                 }
               }
             }
@@ -54539,11 +54627,18 @@
             }
           },
           "400": {
-            "description": "RequestInvalid",
+            "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab. | RequestInvalid",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/RequestInvalidEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -54575,8 +54670,68 @@
               }
             }
           },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app. | The requested account could not be found. Close this form and select an available account, or start a new connection. | Executor could not find the requested version for this app. Reload the app to use its current version. If this continues, check Versions. | AppDataNotFound",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The app has no active version to load. Open Source and deploy the app before using its tools or accounts. | AccountRequired | OAuthReconnectRequired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountRequiredEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "AccountSelectionInvalid | AppDataFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AppDataFailedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
           "500": {
-            "description": "Error",
+            "description": "StorageError | CredentialsError",
             "content": {
               "application/json": {
                 "schema": {
@@ -54586,41 +54741,18 @@
                     },
                     {
                       "$ref": "#/components/schemas/CredentialsErrorEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataNotFoundEncoded"
-                    },
-                    {
-                      "$ref": "#/components/schemas/AppDataFailedEncoded"
                     }
                   ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "OAuthRenewalFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
                 }
               }
             }
@@ -88837,64 +88969,6 @@
         ],
         "additionalProperties": false
       },
-      "AppDataFailedEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "AppDataFailed"
-            ]
-          },
-          "app": {
-            "type": "string",
-            "pattern": "^app_[\\s\\S]+$",
-            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
-          },
-          "name": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "_tag",
-          "app",
-          "name",
-          "message"
-        ],
-        "additionalProperties": false
-      },
-      "AppDataNotFoundEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "AppDataNotFound"
-            ]
-          },
-          "app": {
-            "type": "string",
-            "pattern": "^app_[\\s\\S]+$",
-            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
-          },
-          "name": {
-            "type": "string"
-          },
-          "message": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "_tag",
-          "app",
-          "name",
-          "message"
-        ],
-        "additionalProperties": false
-      },
       "OAuthRenewalFailedEncoded": {
         "type": "object",
         "properties": {
@@ -89046,6 +89120,78 @@
           "recovery"
         ],
         "additionalProperties": false
+      },
+      "AppDataFailedEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "AppDataFailed"
+            ]
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^app_[\\s\\S]+$",
+            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+          },
+          "name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "app",
+          "name",
+          "message"
+        ],
+        "additionalProperties": false
+      },
+      "AccountChoiceUnsupportedEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "AccountChoiceUnsupported"
+            ]
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^app_[\\s\\S]+$",
+            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+          },
+          "message": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "instructions": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "instructions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "_tag",
+          "app",
+          "message",
+          "recovery"
+        ],
+        "additionalProperties": false,
+        "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab."
       },
       "OAuthReconnectRequiredEncoded": {
         "type": "object",
@@ -89202,49 +89348,6 @@
         ],
         "additionalProperties": false
       },
-      "AccountChoiceUnsupportedEncoded": {
-        "type": "object",
-        "properties": {
-          "_tag": {
-            "type": "string",
-            "enum": [
-              "AccountChoiceUnsupported"
-            ]
-          },
-          "app": {
-            "type": "string",
-            "pattern": "^app_[\\s\\S]+$",
-            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
-          },
-          "message": {
-            "type": "string"
-          },
-          "recovery": {
-            "type": "object",
-            "properties": {
-              "action": {
-                "type": "string"
-              },
-              "instructions": {
-                "type": "string"
-              }
-            },
-            "required": [
-              "action",
-              "instructions"
-            ],
-            "additionalProperties": false
-          }
-        },
-        "required": [
-          "_tag",
-          "app",
-          "message",
-          "recovery"
-        ],
-        "additionalProperties": false,
-        "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab."
-      },
       "AccountRequiredEncoded": {
         "type": "object",
         "properties": {
@@ -89301,6 +89404,35 @@
           "scope",
           "message",
           "recovery"
+        ],
+        "additionalProperties": false
+      },
+      "AppDataNotFoundEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "AppDataNotFound"
+            ]
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^app_[\\s\\S]+$",
+            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+          },
+          "name": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "app",
+          "name",
+          "message"
         ],
         "additionalProperties": false
       },
