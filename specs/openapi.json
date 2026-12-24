@@ -10264,6 +10264,9 @@
                       },
                       "label": {
                         "type": "string"
+                      },
+                      "providerName": {
+                        "type": "string"
                       }
                     },
                     "required": [
@@ -29971,6 +29974,23 @@
               ]
             },
             "required": false
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            },
+            "required": false
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1
+            },
+            "required": false
           }
         ],
         "security": [
@@ -30075,6 +30095,11 @@
                             "type": "null"
                           }
                         ]
+                      },
+                      "older": {
+                        "type": "string",
+                        "minLength": 1,
+                        "description": "Only on the last run of a page that is not the whole history: older runs exist. Pass it as `cursor` to read them."
                       }
                     },
                     "required": [
@@ -30247,7 +30272,8 @@
               }
             }
           }
-        }
+        },
+        "description": "List scheduled runs, newest first, 200 at a time unless `limit` says otherwise. When older runs exist, the last run listed has `older`: pass it as `cursor` for the next page. A page whose last run has no `older` ends the history. `pending: true` lists every run waiting for approval and takes neither `limit` nor `cursor`."
       }
     },
     "/api/organizations/{organization}/scheduled-runs/{run}/approval": {
