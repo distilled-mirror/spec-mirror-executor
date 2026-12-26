@@ -57184,6 +57184,19 @@
             "required": false
           },
           {
+            "name": "kind",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "query",
+                "mutation",
+                "unrecorded"
+              ]
+            },
+            "required": false
+          },
+          {
             "name": "status",
             "in": "query",
             "schema": {
@@ -74017,7 +74030,7 @@
             }
           }
         },
-        "description": "Publish this Git commit as an immutable, signed package version. package.json supplies the name under one of the organization's handles, such as @acme.executor.community/notes or, after claiming a custom domain, @rhys.dev/notes, and a semantic version. The source is packed into a content-addressed bundle and signed with the organization's DID key; publishing the same version with different contents is refused. Private packages are only visible to this organization.",
+        "description": "Publish this Git commit as an immutable, signed package version. package.json supplies the name under one of the organization's handles, such as @acme.executor.community/notes or, after claiming a custom domain, @rhys.dev/notes, and a semantic version. The source is packed into a content-addressed bundle and signed with the organization's DID key; publishing the same version with different contents is refused. Private packages are only visible to this organization. Organization admins only.",
         "requestBody": {
           "content": {
             "application/json": {
@@ -85524,7 +85537,8 @@
             "type": "string",
             "enum": [
               "authentication",
-              "forbidden"
+              "forbidden",
+              "admin-required"
             ]
           },
           "message": {
