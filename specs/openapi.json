@@ -561,6 +561,13 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "changedApp": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "This is the Executor app the organization started with, and somebody changed it. Executor links nobody's access to a changed version by itself, so you decide whether to link an account to it. Present only while you have none linked."
                     }
                   },
                   "required": [
@@ -3644,6 +3651,13 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "changedApp": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "This is the Executor app the organization started with, and somebody changed it. Executor links nobody's access to a changed version by itself, so you decide whether to link an account to it. Present only while you have none linked."
                     }
                   },
                   "required": [
@@ -3743,7 +3757,7 @@
             }
           }
         },
-        "description": "Read one of this app's user requirements: the accounts you linked to it, then the other accounts of its provider you can use and could link, each marked linked or not. Choose from these accounts before linking."
+        "description": "Read one of this app's user requirements: the accounts you linked to it, then the other accounts of its provider you can use and could link, each marked linked or not. Choose from these accounts before linking. changedApp means Executor no longer links your access to this app by itself, because it was changed."
       }
     },
     "/api/organizations/{organization}/apps/{app}/accounts/user/{requirement}/{account}": {
@@ -35878,6 +35892,16 @@
               "minLength": 1
             },
             "required": true
+          },
+          {
+            "name": "account",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "pattern": "^acc_",
+              "minLength": 3
+            },
+            "required": false
           }
         ],
         "security": [
@@ -36067,6 +36091,12 @@
                           ]
                         },
                         "chooseAgain": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "callbackUnknown": {
                           "type": "boolean",
                           "enum": [
                             true
@@ -36457,7 +36487,7 @@
             }
           }
         },
-        "description": "Check how an OAuth method will connect before the user signs in. scopes are the permissions sign-in will ask the provider for, and userScopes the ones Slack's user_scope asks for the user's own token; the connection form lists them too. Tell the user what will be requested before giving them the connection link. Without declared scopes, an MCP sign-in asks for the scopes the server's challenge names, which can be narrower than the ones it advertises. For other access, declare scopes on the app's provider and deploy it, then connect without account (appAccounts.userConnect or appAccounts.appConnect): declaring scopes changes the provider, so this creates a new account and links it to the requirement. The old account keeps its credentials and stays linked wherever else it is used. Pass account only to replace credentials for an unchanged provider. clients lists the registered OAuth clients the caller may connect with; clients outside the caller's audience are not listed."
+        "description": "Check how an OAuth method will connect before the user signs in. scopes are the permissions sign-in will ask the provider for, and userScopes the ones Slack's user_scope asks for the user's own token; the connection form lists them too. Tell the user what will be requested before giving them the connection link. Without declared scopes, an MCP sign-in asks for the scopes the server's challenge names, which can be narrower than the ones it advertises. For other access, declare scopes on the app's provider and deploy it, then connect without account (appAccounts.userConnect or appAccounts.appConnect): declaring scopes changes the provider, so this creates a new account and links it to the requirement. The old account keeps its credentials and stays linked wherever else it is used. Pass account only to replace credentials for an unchanged provider. clients lists the registered OAuth clients the caller may connect with; clients outside the caller's audience are not listed. Pass account when reconnecting it: callbackUnknown then means its saved OAuth client may not allow this redirect URL, so if the service refuses it, add the URL to that client or connect with another client."
       }
     },
     "/api/organizations/{organization}/connections/{connection}": {
@@ -40222,11 +40252,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusy | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -41115,11 +41152,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusy | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -41520,11 +41564,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusy | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -41764,11 +41815,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusyWithReference | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyWithReference"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -42110,11 +42168,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusyWithReference | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyWithReference"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -43210,11 +43275,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusy | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -43692,11 +43764,18 @@
             }
           },
           "503": {
-            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "ToolListingBusy | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/ToolListingBusyEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                    }
+                  ]
                 }
               }
             }
@@ -68392,6 +68471,25 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "warnings": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "message": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "code",
+                          "message"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
                     "app": {
                       "type": "object",
                       "properties": {
@@ -70229,25 +70327,6 @@
                         "additionalProperties": false
                       },
                       "description": "The settings the app declares: each one's name, whether it is a secret, and whether it has a value yet (one a person set, the app's default, or one Executor generates). Never a value. A person sets them on the app's Settings page; empty when the app declares none."
-                    },
-                    "warnings": {
-                      "type": "array",
-                      "items": {
-                        "type": "object",
-                        "properties": {
-                          "code": {
-                            "type": "string"
-                          },
-                          "message": {
-                            "type": "string"
-                          }
-                        },
-                        "required": [
-                          "code",
-                          "message"
-                        ],
-                        "additionalProperties": false
-                      }
                     },
                     "accountChanges": {
                       "type": "object",
@@ -89991,6 +90070,69 @@
         ],
         "additionalProperties": false
       },
+      "ToolListingBusyEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "ToolListingBusy"
+            ]
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^app_[\\s\\S]+$",
+            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^dpl_[\\s\\S]+$"
+          },
+          "waitedMs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "Infinity",
+                  "-Infinity",
+                  "NaN"
+                ]
+              }
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "instructions": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "instructions"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "_tag",
+          "app",
+          "version",
+          "waitedMs",
+          "message",
+          "recovery"
+        ],
+        "additionalProperties": false
+      },
       "ToolListingTimedOutEncoded": {
         "type": "object",
         "properties": {
@@ -91774,6 +91916,73 @@
         ],
         "additionalProperties": false,
         "description": "Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab."
+      },
+      "ToolListingBusyWithReference": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "ToolListingBusy"
+            ]
+          },
+          "app": {
+            "type": "string",
+            "pattern": "^app_[\\s\\S]+$",
+            "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^dpl_[\\s\\S]+$"
+          },
+          "waitedMs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "string",
+                "enum": [
+                  "Infinity",
+                  "-Infinity",
+                  "NaN"
+                ]
+              }
+            ]
+          },
+          "message": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "instructions": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "action",
+              "instructions"
+            ],
+            "additionalProperties": false
+          },
+          "reference": {
+            "type": "string",
+            "pattern": "^call_[0-9a-hjkmnp-tv-z]{14}$"
+          }
+        },
+        "required": [
+          "_tag",
+          "app",
+          "version",
+          "waitedMs",
+          "message",
+          "recovery"
+        ],
+        "additionalProperties": false
       },
       "ToolListingTimedOutWithReference": {
         "type": "object",
