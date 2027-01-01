@@ -151,7 +151,29 @@
                               "state": {
                                 "type": "string",
                                 "enum": [
-                                  "reconnect",
+                                  "reconnect"
+                                ]
+                              },
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "client_rejected",
+                                  "address_gone",
+                                  "one_password"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "state"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "type": "string",
+                                "enum": [
                                   "unavailable"
                                 ]
                               }
@@ -833,7 +855,29 @@
                             "state": {
                               "type": "string",
                               "enum": [
-                                "reconnect",
+                                "reconnect"
+                              ]
+                            },
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "client_rejected",
+                                "address_gone",
+                                "one_password"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "state"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "type": "string",
+                              "enum": [
                                 "unavailable"
                               ]
                             }
@@ -3241,7 +3285,29 @@
                               "state": {
                                 "type": "string",
                                 "enum": [
-                                  "reconnect",
+                                  "reconnect"
+                                ]
+                              },
+                              "reason": {
+                                "type": "string",
+                                "enum": [
+                                  "client_rejected",
+                                  "address_gone",
+                                  "one_password"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "state"
+                            ],
+                            "additionalProperties": false
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "state": {
+                                "type": "string",
+                                "enum": [
                                   "unavailable"
                                 ]
                               }
@@ -3923,7 +3989,29 @@
                             "state": {
                               "type": "string",
                               "enum": [
-                                "reconnect",
+                                "reconnect"
+                              ]
+                            },
+                            "reason": {
+                              "type": "string",
+                              "enum": [
+                                "client_rejected",
+                                "address_gone",
+                                "one_password"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "state"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "state": {
+                              "type": "string",
+                              "enum": [
                                 "unavailable"
                               ]
                             }
@@ -9813,6 +9901,261 @@
         }
       }
     },
+    "/api/organizations/{organization}/apps/{app}/webhook-saved-deliveries": {
+      "get": {
+        "tags": [
+          "webhooks"
+        ],
+        "operationId": "webhooks.savedDeliveries",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "maxLength": 45,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                }
+              ],
+              "description": "Organization ID or slug. Call context.get (GET /api/context) to read the organization for the current credential."
+            },
+            "required": true
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^app_[\\s\\S]+$",
+              "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "oauth": [
+              "executor"
+            ]
+          },
+          {
+            "browserSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "subscription": {
+                        "type": "string",
+                        "pattern": "^whk_[\\s\\S]+$"
+                      },
+                      "waiting": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "handled": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "failed": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "unclear": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "expired": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "subscription",
+                      "waiting",
+                      "handled",
+                      "failed",
+                      "unclear",
+                      "expired"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "RequestInvalid | Accounts are not chosen per call. Each app uses the accounts you linked to it: one for each plain requirement, and every linked account for a many() requirement. Call again without choosing accounts. Change the app's accounts in its Accounts tab.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/RequestInvalidEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountChoiceUnsupportedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your current membership or role does not allow this action in this organization. Check that you’re using the right account and organization. Copy the fix prompt into your agent to investigate the missing access. | This request did not meet Executor’s access checks. Open Executor directly in your browser and try again. If it still fails, copy the fix prompt into your agent to investigate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/OrganizationForbiddenEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ForbiddenEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app. | The requested account could not be found. Close this form and select an available account, or start a new connection. | Executor could not find the requested version for this app. Reload the app to use its current version. If this continues, check Versions. | No webhook subscription with this key exists for this app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/VersionNotFoundEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WebhookNotFoundEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The app has no active version to load. Open Source and deploy the app before using its tools or accounts. | AccountRequired | OAuthReconnectRequired | The webhook subscription is busy or changed since it was read. Read it again, then retry; a reused key must keep its configuration.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppNotDeployedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/AccountRequiredEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OAuthReconnectRequiredEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WebhookConflictEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "AccountSelectionInvalid | WebhookFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AccountSelectionInvalidEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/WebhookFailedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "StorageError | CredentialsError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/StorageErrorEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/CredentialsErrorEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "AppProviderFailed | OAuthRenewalFailed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/AppProviderFailedEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/OAuthRenewalFailedEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/organizations/{organization}/apps/{app}/webhooks/{subscription}/reconcile": {
       "post": {
         "tags": [
@@ -12926,6 +13269,12 @@
                                   "type": "null"
                                 }
                               ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
                             }
                           },
                           "required": [
@@ -14872,6 +15221,12 @@
                                   "type": "null"
                                 }
                               ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
                             }
                           },
                           "required": [
@@ -16717,6 +17072,2019 @@
         }
       }
     },
+    "/api/organizations/{organization}/apps/{app}/automatic-updates": {
+      "get": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "apps.automaticUpdates",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "maxLength": 45,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                }
+              ],
+              "description": "Organization ID or slug. Call context.get (GET /api/context) to read the organization for the current credential."
+            },
+            "required": true
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^app_[\\s\\S]+$",
+              "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "oauth": [
+              "executor"
+            ]
+          },
+          {
+            "browserSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "state": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "enum": [
+                            "on",
+                            "off",
+                            "edited",
+                            "older-version",
+                            "background-work",
+                            "unknown-version"
+                          ]
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "state"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "RequestInvalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your current membership or role does not allow this action in this organization. Check that you’re using the right account and organization. Copy the fix prompt into your agent to investigate the missing access. | This request did not meet Executor’s access checks. Open Executor directly in your browser and try again. If it still fails, copy the fix prompt into your agent to investigate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/OrganizationForbiddenEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ForbiddenEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppNotFoundEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "StorageError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageErrorEncoded"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Automatic updates could not be checked. Try again.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AutomaticUpdatesUnavailableEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Whether an app added from the official catalog gets updates automatically: `on`, `off`, or why it gets none. `null` where automatic updates don't apply, such as an app from elsewhere or a self-hosted server."
+      },
+      "post": {
+        "tags": [
+          "apps"
+        ],
+        "operationId": "apps.setAutomaticUpdates",
+        "parameters": [
+          {
+            "name": "organization",
+            "in": "path",
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "string",
+                  "maxLength": 45,
+                  "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                }
+              ],
+              "description": "Organization ID or slug. Call context.get (GET /api/context) to read the organization for the current credential."
+            },
+            "required": true
+          },
+          {
+            "name": "app",
+            "in": "path",
+            "schema": {
+              "type": "string",
+              "pattern": "^app_[\\s\\S]+$",
+              "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+            },
+            "required": true
+          }
+        ],
+        "security": [
+          {
+            "oauth": [
+              "executor"
+            ]
+          },
+          {
+            "browserSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^app_[\\s\\S]+$",
+                      "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+                    },
+                    "slug": {
+                      "type": "string",
+                      "pattern": "^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$"
+                    },
+                    "code": {
+                      "type": "string",
+                      "pattern": "^code_[\\s\\S]+$"
+                    },
+                    "repository": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^code_[\\s\\S]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "owner": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "activeVersion": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^dpl_[\\s\\S]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "activeDeployment": {
+                      "anyOf": [
+                        {
+                          "type": "string",
+                          "pattern": "^dpl_[\\s\\S]+$"
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "copiedFrom": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "reference": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "commit": {
+                              "anyOf": [
+                                {
+                                  "type": "string",
+                                  "pattern": "^[a-f0-9]{40}$"
+                                },
+                                {
+                                  "type": "null"
+                                }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
+                            }
+                          },
+                          "required": [
+                            "reference",
+                            "name",
+                            "commit"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    },
+                    "requirements": {
+                      "type": "object",
+                      "properties": {
+                        "capabilities": {
+                          "type": "object",
+                          "properties": {
+                            "skills": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "toolIndex": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "skillSources": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "scheduledTools": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "sharedDefinitions": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "skills"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "database": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string"
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "fields": {
+                                "type": "object",
+                                "propertyNames": {
+                                  "type": "string"
+                                },
+                                "additionalProperties": {
+                                  "type": "object",
+                                  "properties": {
+                                    "kind": {
+                                      "type": "string",
+                                      "enum": [
+                                        "string",
+                                        "number",
+                                        "boolean",
+                                        "id",
+                                        "userId"
+                                      ]
+                                    },
+                                    "optional": {
+                                      "anyOf": [
+                                        {
+                                          "type": "boolean"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "default": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "number"
+                                        },
+                                        {
+                                          "type": "boolean"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
+                                    "references": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "required": [
+                                    "kind"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "indexes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "name": {
+                                      "type": "string"
+                                    },
+                                    "fields": {
+                                      "type": "array",
+                                      "prefixItems": [
+                                        {
+                                          "type": "string"
+                                        }
+                                      ],
+                                      "minItems": 1,
+                                      "items": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "name",
+                                    "fields"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              }
+                            },
+                            "required": [
+                              "fields",
+                              "indexes"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "sql": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
+                        },
+                        "accounts": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "scope": {
+                                "type": "string",
+                                "enum": [
+                                  "app",
+                                  "user"
+                                ]
+                              },
+                              "provider": {
+                                "type": "string",
+                                "pattern": "^prv_[\\s\\S]+$"
+                              },
+                              "definition": {
+                                "type": "object",
+                                "properties": {
+                                  "name": {
+                                    "type": "string",
+                                    "minLength": 1
+                                  },
+                                  "auth": {
+                                    "type": "object",
+                                    "propertyNames": {
+                                      "type": "string",
+                                      "minLength": 1
+                                    },
+                                    "additionalProperties": {
+                                      "anyOf": [
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "secrets"
+                                              ]
+                                            },
+                                            "label": {
+                                              "type": "string"
+                                            },
+                                            "guide": {
+                                              "type": "string"
+                                            },
+                                            "fields": {
+                                              "type": "object"
+                                            },
+                                            "plain": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "raw": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "request": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "header"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "query"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "label",
+                                            "fields"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "oauth2"
+                                              ]
+                                            },
+                                            "scopeSeparator": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "tokenRequestFormat": {
+                                              "type": "string",
+                                              "enum": [
+                                                "form",
+                                                "json"
+                                              ]
+                                            },
+                                            "tokenResponse": {
+                                              "type": "object",
+                                              "properties": {
+                                                "path": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "path"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "grant": {
+                                              "type": "string",
+                                              "enum": [
+                                                "authorization_code"
+                                              ]
+                                            },
+                                            "authorizationParams": {
+                                              "type": "object",
+                                              "additionalProperties": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "tokenEndpointAuthMethod": {
+                                              "type": "string",
+                                              "enum": [
+                                                "none",
+                                                "client_secret_post",
+                                                "client_secret_basic",
+                                                "client_secret_basic_raw"
+                                              ]
+                                            },
+                                            "resource": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "discover": {
+                                              "type": "string"
+                                            },
+                                            "authorizationServerMetadataUrl": {
+                                              "type": "string"
+                                            },
+                                            "authorizationUrl": {
+                                              "not": {}
+                                            },
+                                            "tokenUrl": {
+                                              "not": {}
+                                            },
+                                            "revocationUrl": {
+                                              "not": {}
+                                            },
+                                            "scopes": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "clientGuide": {
+                                              "type": "string"
+                                            },
+                                            "response": {
+                                              "type": "object"
+                                            },
+                                            "plain": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "raw": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "request": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "header"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "query"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "discover",
+                                            "response"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "oauth2"
+                                              ]
+                                            },
+                                            "scopeSeparator": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "tokenRequestFormat": {
+                                              "type": "string",
+                                              "enum": [
+                                                "form",
+                                                "json"
+                                              ]
+                                            },
+                                            "tokenResponse": {
+                                              "type": "object",
+                                              "properties": {
+                                                "path": {
+                                                  "type": "string"
+                                                }
+                                              },
+                                              "required": [
+                                                "path"
+                                              ],
+                                              "additionalProperties": false
+                                            },
+                                            "grant": {
+                                              "type": "string",
+                                              "enum": [
+                                                "authorization_code"
+                                              ]
+                                            },
+                                            "authorizationParams": {
+                                              "type": "object",
+                                              "additionalProperties": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "tokenEndpointAuthMethod": {
+                                              "type": "string",
+                                              "enum": [
+                                                "none",
+                                                "client_secret_post",
+                                                "client_secret_basic",
+                                                "client_secret_basic_raw"
+                                              ]
+                                            },
+                                            "resource": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "authorizationUrl": {
+                                              "type": "string"
+                                            },
+                                            "tokenUrl": {
+                                              "type": "string"
+                                            },
+                                            "revocationUrl": {
+                                              "type": "string"
+                                            },
+                                            "scopes": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "issuer": {
+                                              "type": "string"
+                                            },
+                                            "pkce": {
+                                              "type": "boolean",
+                                              "enum": [
+                                                false
+                                              ]
+                                            },
+                                            "discover": {
+                                              "not": {}
+                                            },
+                                            "authorizationServerMetadataUrl": {
+                                              "not": {}
+                                            },
+                                            "clientGuide": {
+                                              "type": "string"
+                                            },
+                                            "response": {
+                                              "type": "object"
+                                            },
+                                            "plain": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "raw": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "request": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "header"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "query"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "authorizationUrl",
+                                            "tokenUrl",
+                                            "scopes",
+                                            "response"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "oauth2"
+                                              ]
+                                            },
+                                            "grant": {
+                                              "type": "string",
+                                              "enum": [
+                                                "client_credentials"
+                                              ]
+                                            },
+                                            "discover": {
+                                              "type": "string"
+                                            },
+                                            "authorizationServerMetadataUrl": {
+                                              "type": "string"
+                                            },
+                                            "authorizationUrl": {
+                                              "not": {}
+                                            },
+                                            "tokenUrl": {
+                                              "not": {}
+                                            },
+                                            "revocationUrl": {
+                                              "not": {}
+                                            },
+                                            "scopes": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "scopeSeparator": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "tokenRequestFormat": {
+                                              "type": "string",
+                                              "enum": [
+                                                "form",
+                                                "json"
+                                              ]
+                                            },
+                                            "tokenEndpointAuthMethod": {
+                                              "type": "string",
+                                              "enum": [
+                                                "client_secret_post",
+                                                "client_secret_basic",
+                                                "client_secret_basic_raw"
+                                              ]
+                                            },
+                                            "resource": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "clientGuide": {
+                                              "type": "string"
+                                            },
+                                            "response": {
+                                              "type": "object"
+                                            },
+                                            "plain": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "raw": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "request": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "header"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "query"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "grant",
+                                            "discover",
+                                            "tokenEndpointAuthMethod",
+                                            "response"
+                                          ],
+                                          "additionalProperties": false
+                                        },
+                                        {
+                                          "type": "object",
+                                          "properties": {
+                                            "type": {
+                                              "type": "string",
+                                              "enum": [
+                                                "oauth2"
+                                              ]
+                                            },
+                                            "grant": {
+                                              "type": "string",
+                                              "enum": [
+                                                "client_credentials"
+                                              ]
+                                            },
+                                            "tokenUrl": {
+                                              "type": "string"
+                                            },
+                                            "revocationUrl": {
+                                              "type": "string"
+                                            },
+                                            "scopes": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string"
+                                              }
+                                            },
+                                            "scopeSeparator": {
+                                              "type": "string",
+                                              "minLength": 1
+                                            },
+                                            "tokenRequestFormat": {
+                                              "type": "string",
+                                              "enum": [
+                                                "form",
+                                                "json"
+                                              ]
+                                            },
+                                            "tokenEndpointAuthMethod": {
+                                              "type": "string",
+                                              "enum": [
+                                                "client_secret_post",
+                                                "client_secret_basic",
+                                                "client_secret_basic_raw"
+                                              ]
+                                            },
+                                            "resource": {
+                                              "anyOf": [
+                                                {
+                                                  "type": "string"
+                                                },
+                                                {
+                                                  "type": "null"
+                                                }
+                                              ]
+                                            },
+                                            "authorizationUrl": {
+                                              "not": {}
+                                            },
+                                            "discover": {
+                                              "not": {}
+                                            },
+                                            "authorizationServerMetadataUrl": {
+                                              "not": {}
+                                            },
+                                            "clientGuide": {
+                                              "type": "string"
+                                            },
+                                            "response": {
+                                              "type": "object"
+                                            },
+                                            "plain": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "raw": {
+                                              "type": "array",
+                                              "items": {
+                                                "type": "string",
+                                                "minLength": 1
+                                              }
+                                            },
+                                            "request": {
+                                              "type": "array",
+                                              "items": {
+                                                "anyOf": [
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "header"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "pattern": "^[!#$%&'*+.^_`|~0-9a-z-]+$"
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  },
+                                                  {
+                                                    "type": "object",
+                                                    "properties": {
+                                                      "in": {
+                                                        "type": "string",
+                                                        "enum": [
+                                                          "query"
+                                                        ]
+                                                      },
+                                                      "name": {
+                                                        "type": "string",
+                                                        "minLength": 1
+                                                      },
+                                                      "value": {
+                                                        "type": "array",
+                                                        "items": {
+                                                          "anyOf": [
+                                                            {
+                                                              "type": "string"
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "field": {
+                                                                  "type": "string",
+                                                                  "minLength": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "field"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            },
+                                                            {
+                                                              "type": "object",
+                                                              "properties": {
+                                                                "base64": {
+                                                                  "type": "array",
+                                                                  "items": {
+                                                                    "anyOf": [
+                                                                      {
+                                                                        "type": "string"
+                                                                      },
+                                                                      {
+                                                                        "type": "object",
+                                                                        "properties": {
+                                                                          "field": {
+                                                                            "type": "string",
+                                                                            "minLength": 1
+                                                                          }
+                                                                        },
+                                                                        "required": [
+                                                                          "field"
+                                                                        ],
+                                                                        "additionalProperties": false
+                                                                      }
+                                                                    ]
+                                                                  },
+                                                                  "minItems": 1
+                                                                }
+                                                              },
+                                                              "required": [
+                                                                "base64"
+                                                              ],
+                                                              "additionalProperties": false
+                                                            }
+                                                          ]
+                                                        },
+                                                        "minItems": 1
+                                                      }
+                                                    },
+                                                    "required": [
+                                                      "in",
+                                                      "name",
+                                                      "value"
+                                                    ],
+                                                    "additionalProperties": false
+                                                  }
+                                                ]
+                                              }
+                                            }
+                                          },
+                                          "required": [
+                                            "type",
+                                            "grant",
+                                            "tokenUrl",
+                                            "scopes",
+                                            "tokenEndpointAuthMethod",
+                                            "response"
+                                          ],
+                                          "additionalProperties": false
+                                        }
+                                      ]
+                                    }
+                                  },
+                                  "hosts": {
+                                    "type": "array",
+                                    "items": {
+                                      "anyOf": [
+                                        {
+                                          "type": "string"
+                                        },
+                                        {
+                                          "type": "string"
+                                        }
+                                      ]
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "name",
+                                  "auth"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "cardinality": {
+                                "type": "string",
+                                "enum": [
+                                  "one",
+                                  "many"
+                                ]
+                              },
+                              "health": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ]
+                              }
+                            },
+                            "required": [
+                              "provider",
+                              "definition",
+                              "cardinality"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "events": {
+                          "type": "object",
+                          "propertyNames": {
+                            "type": "string",
+                            "pattern": "^[a-z][a-z0-9_]*(?:\\.[a-z][a-z0-9_]*)*$",
+                            "maxLength": 64
+                          },
+                          "additionalProperties": {
+                            "type": "object",
+                            "properties": {
+                              "description": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 1000
+                              },
+                              "filters": {
+                                "type": "object"
+                              },
+                              "payload": {
+                                "type": "object"
+                              }
+                            },
+                            "required": [
+                              "description",
+                              "filters",
+                              "payload"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "icons": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "src": {
+                                "type": "string",
+                                "pattern": "^(?:data:image\\/(?:svg\\+xml|png|webp|jpeg);base64,[A-Za-z0-9+/]*={0,2}|https:\\/\\/\\S+)$",
+                                "maxLength": 32768
+                              },
+                              "mimeType": {
+                                "type": "string"
+                              },
+                              "sizes": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string"
+                                }
+                              },
+                              "theme": {
+                                "type": "string",
+                                "enum": [
+                                  "light",
+                                  "dark"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "src"
+                            ],
+                            "additionalProperties": false
+                          },
+                          "maxItems": 8
+                        }
+                      },
+                      "required": [
+                        "accounts"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "accounts": {
+                      "$ref": "#/components/schemas/DeclaredAccounts"
+                    },
+                    "hostDeployment": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "slug",
+                    "code",
+                    "repository",
+                    "owner",
+                    "name",
+                    "copiedFrom",
+                    "requirements",
+                    "createdAt"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "RequestInvalid",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestInvalidEncoded"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UnauthorizedEncoded"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Your current membership or role does not allow this action in this organization. Check that you’re using the right account and organization. Copy the fix prompt into your agent to investigate the missing access. | This request did not meet Executor’s access checks. Open Executor directly in your browser and try again. If it still fails, copy the fix prompt into your agent to investigate.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/components/schemas/OrganizationForbiddenEncoded"
+                    },
+                    {
+                      "$ref": "#/components/schemas/ForbiddenEncoded"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Executor could not find the requested app. Return to Apps and open an available app.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppNotFoundEncoded"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "StorageError",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StorageErrorEncoded"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AuthenticationUnavailableEncoded"
+                }
+              }
+            }
+          }
+        },
+        "description": "Choose whether an app added from the official catalog gets updates automatically.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": true
+        }
+      }
+    },
     "/api/organizations/{organization}/apps/deploy": {
       "post": {
         "tags": [
@@ -16824,6 +19192,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
                               ]
                             }
                           },
@@ -19075,6 +21449,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
                               ]
                             }
                           },
@@ -21598,7 +23978,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Read an app's exact source text as deployed, for its running version or the `version` you name. It can differ from the saved files: before editing, read those with appManagement.source."
       }
     },
     "/api/organizations/{organization}/apps/{app}/source/display": {
@@ -21863,7 +24244,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Read an app version's source formatted for reading; large files omit content. Not for editing: apps.source returns the exact deployed text, appManagement.source the saved files to edit."
       }
     },
     "/api/organizations/{organization}/apps/{app}/versions/{version}/display/file": {
@@ -22092,7 +24474,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Read one file of an app version, formatted for reading where supported. Not for editing: apps.source returns the exact deployed text, appManagement.source the saved files to edit."
       }
     },
     "/api/organizations/{organization}/apps/{app}/deployments/{version}/display/file": {
@@ -22456,6 +24839,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
                               ]
                             }
                           },
@@ -24447,6 +26836,12 @@
                                   "type": "null"
                                 }
                               ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
+                              ]
                             }
                           },
                           "required": [
@@ -26240,7 +28635,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^(?:[a-f0-9]{12}|[a-f0-9]{64})$"
             },
             "required": false
           }
@@ -26574,7 +28969,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^(?:[a-f0-9]{12}|[a-f0-9]{64})$"
             },
             "required": false
           }
@@ -26896,7 +29291,7 @@
             "in": "query",
             "schema": {
               "type": "string",
-              "pattern": "^[a-f0-9]{64}$"
+              "pattern": "^(?:[a-f0-9]{12}|[a-f0-9]{64})$"
             },
             "required": false
           },
@@ -33143,6 +35538,12 @@
                                         "type": "null"
                                       }
                                     ]
+                                  },
+                                  "updates": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -36061,6 +38462,9 @@
                         "issuer": {
                           "type": "string"
                         },
+                        "namedIssuer": {
+                          "type": "string"
+                        },
                         "tokenEndpointAuthMethod": {
                           "anyOf": [
                             {
@@ -36155,6 +38559,12 @@
                             ],
                             "additionalProperties": false
                           }
+                        },
+                        "savedForNamedIssuer": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
                         }
                       },
                       "required": [
@@ -44663,6 +47073,12 @@
                                         "type": "null"
                                       }
                                     ]
+                                  },
+                                  "updates": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -47637,6 +50053,12 @@
                                           {
                                             "type": "null"
                                           }
+                                        ]
+                                      },
+                                      "updates": {
+                                        "type": "boolean",
+                                        "enum": [
+                                          false
                                         ]
                                       }
                                     },
@@ -50824,7 +53246,29 @@
                                   "state": {
                                     "type": "string",
                                     "enum": [
-                                      "reconnect",
+                                      "reconnect"
+                                    ]
+                                  },
+                                  "reason": {
+                                    "type": "string",
+                                    "enum": [
+                                      "client_rejected",
+                                      "address_gone",
+                                      "one_password"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "state"
+                                ],
+                                "additionalProperties": false
+                              },
+                              {
+                                "type": "object",
+                                "properties": {
+                                  "state": {
+                                    "type": "string",
+                                    "enum": [
                                       "unavailable"
                                     ]
                                   }
@@ -53719,6 +56163,19 @@
                                         }
                                       ]
                                     },
+                                    "sourceBusy": {
+                                      "anyOf": [
+                                        {
+                                          "type": "boolean",
+                                          "enum": [
+                                            true
+                                          ]
+                                        },
+                                        {
+                                          "type": "null"
+                                        }
+                                      ]
+                                    },
                                     "message": {
                                       "type": "string"
                                     },
@@ -54157,6 +56614,14 @@
                                         {
                                           "type": "null"
                                         }
+                                      ]
+                                    },
+                                    "refused": {
+                                      "type": "string",
+                                      "enum": [
+                                        "client_rejected",
+                                        "address_gone",
+                                        "one_password"
                                       ]
                                     },
                                     "cause": {
@@ -57958,6 +60423,12 @@
                                         "type": "null"
                                       }
                                     ]
+                                  },
+                                  "updates": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false
+                                    ]
                                   }
                                 },
                                 "required": [
@@ -59950,6 +62421,12 @@
                                       {
                                         "type": "null"
                                       }
+                                    ]
+                                  },
+                                  "updates": {
+                                    "type": "boolean",
+                                    "enum": [
+                                      false
                                     ]
                                   }
                                 },
@@ -62393,6 +64870,12 @@
                                     "type": "null"
                                   }
                                 ]
+                              },
+                              "updates": {
+                                "type": "boolean",
+                                "enum": [
+                                  false
+                                ]
                               }
                             },
                             "required": [
@@ -64199,7 +66682,8 @@
               }
             }
           }
-        }
+        },
+        "description": "List the apps you can use, each with its id, name and slug. Other calls take that id as `app`. If you may manage an app, appManagement.source reads its code, to explain, fix or change it."
       },
       "post": {
         "tags": [
@@ -64312,6 +66796,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
                               ]
                             }
                           },
@@ -68556,6 +71046,12 @@
                                       "type": "null"
                                     }
                                   ]
+                                },
+                                "updates": {
+                                  "type": "boolean",
+                                  "enum": [
+                                    false
+                                  ]
                                 }
                               },
                               "required": [
@@ -70903,6 +73399,12 @@
                                 {
                                   "type": "null"
                                 }
+                              ]
+                            },
+                            "updates": {
+                              "type": "boolean",
+                              "enum": [
+                                false
                               ]
                             }
                           },
@@ -84827,6 +87329,19 @@
               }
             ]
           },
+          "sourceBusy": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "message": {
             "type": "string"
           },
@@ -85218,6 +87733,29 @@
           },
           "message": {
             "type": "string"
+          },
+          "recovery": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string"
+                  },
+                  "instructions": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action",
+                  "instructions"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "required": [
@@ -85381,6 +87919,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -85413,6 +87952,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -85588,6 +88128,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -85648,6 +88189,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -85723,6 +88265,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -85881,6 +88424,7 @@
               "invalid-source",
               "git",
               "storage",
+              "busy",
               "limit",
               "protected"
             ]
@@ -89350,6 +91894,14 @@
               }
             ]
           },
+          "refused": {
+            "type": "string",
+            "enum": [
+              "client_rejected",
+              "address_gone",
+              "one_password"
+            ]
+          },
           "cause": {
             "anyOf": [
               {
@@ -90413,6 +92965,56 @@
           },
           "reason": {
             "type": "string"
+          },
+          "loading": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "skills"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skillFile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "files",
+                      "directory",
+                      "missing-document",
+                      "frontmatter",
+                      "metadata",
+                      "name-mismatch",
+                      "text-values"
+                    ]
+                  },
+                  "fault": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "reason",
+                  "fault"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "skills": {
             "anyOf": [
@@ -92796,6 +95398,56 @@
           "reason": {
             "type": "string"
           },
+          "loading": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": [
+                  "skills"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "skillFile": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "reason": {
+                    "type": "string",
+                    "enum": [
+                      "files",
+                      "directory",
+                      "missing-document",
+                      "frontmatter",
+                      "metadata",
+                      "name-mismatch",
+                      "text-values"
+                    ]
+                  },
+                  "fault": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "reason",
+                  "fault"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
           "skills": {
             "anyOf": [
               {
@@ -93365,6 +96017,14 @@
               }
             ]
           },
+          "refused": {
+            "type": "string",
+            "enum": [
+              "client_rejected",
+              "address_gone",
+              "one_password"
+            ]
+          },
           "cause": {
             "anyOf": [
               {
@@ -93919,6 +96579,19 @@
             ]
           },
           "mayHaveWritten": {
+            "anyOf": [
+              {
+                "type": "boolean",
+                "enum": [
+                  true
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sourceBusy": {
             "anyOf": [
               {
                 "type": "boolean",
@@ -95309,7 +97982,7 @@
           },
           "expected": {
             "type": "string",
-            "pattern": "^[a-f0-9]{64}$"
+            "pattern": "^(?:[a-f0-9]{12}|[a-f0-9]{64})$"
           },
           "current": {
             "type": "string",
@@ -95440,6 +98113,26 @@
         ],
         "additionalProperties": false,
         "description": "Remove the app's webhook subscriptions before deleting it."
+      },
+      "AutomaticUpdatesUnavailableEncoded": {
+        "type": "object",
+        "properties": {
+          "_tag": {
+            "type": "string",
+            "enum": [
+              "AutomaticUpdatesUnavailable"
+            ]
+          },
+          "message": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "_tag",
+          "message"
+        ],
+        "additionalProperties": false,
+        "description": "Automatic updates could not be checked. Try again."
       },
       "CatalogImportFailedEncoded": {
         "type": "object",
