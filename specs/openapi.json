@@ -158,8 +158,7 @@
                                 "type": "string",
                                 "enum": [
                                   "client_rejected",
-                                  "address_gone",
-                                  "one_password"
+                                  "address_gone"
                                 ]
                               }
                             },
@@ -862,8 +861,7 @@
                               "type": "string",
                               "enum": [
                                 "client_rejected",
-                                "address_gone",
-                                "one_password"
+                                "address_gone"
                               ]
                             }
                           },
@@ -2704,14 +2702,7 @@
                             "hosts": {
                               "type": "array",
                               "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "string"
-                                  }
-                                ]
+                                "type": "string"
                               }
                             }
                           },
@@ -3292,8 +3283,7 @@
                                 "type": "string",
                                 "enum": [
                                   "client_rejected",
-                                  "address_gone",
-                                  "one_password"
+                                  "address_gone"
                                 ]
                               }
                             },
@@ -3996,8 +3986,7 @@
                               "type": "string",
                               "enum": [
                                 "client_rejected",
-                                "address_gone",
-                                "one_password"
+                                "address_gone"
                               ]
                             }
                           },
@@ -5838,14 +5827,7 @@
                             "hosts": {
                               "type": "array",
                               "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "string"
-                                  }
-                                ]
+                                "type": "string"
                               }
                             }
                           },
@@ -13206,6 +13188,24 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "format": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "summary": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "summary"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The app format this deploy built, as Executor recorded it."
+                    },
                     "id": {
                       "type": "string",
                       "pattern": "^app_[\\s\\S]+$",
@@ -14764,14 +14764,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -14878,6 +14871,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -15009,7 +15008,7 @@
             }
           },
           "422": {
-            "description": "The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid | CatalogImportFailed",
+            "description": "Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid | CatalogImportFailed",
             "content": {
               "application/json": {
                 "schema": {
@@ -15062,7 +15061,7 @@
             }
           },
           "503": {
-            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -15158,6 +15157,24 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "format": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "summary": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "summary"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The app format this deploy built, as Executor recorded it."
+                    },
                     "id": {
                       "type": "string",
                       "pattern": "^app_[\\s\\S]+$",
@@ -16716,14 +16733,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -16830,6 +16840,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -16961,7 +16977,7 @@
             }
           },
           "422": {
-            "description": "The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid | CatalogImportFailed",
+            "description": "Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid | CatalogImportFailed",
             "content": {
               "application/json": {
                 "schema": {
@@ -17004,7 +17020,7 @@
             }
           },
           "503": {
-            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -18860,14 +18876,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -18974,6 +18983,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -19130,6 +19145,24 @@
                 "schema": {
                   "type": "object",
                   "properties": {
+                    "format": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "summary": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "summary"
+                      ],
+                      "additionalProperties": false,
+                      "description": "The app format this deploy built, as Executor recorded it."
+                    },
                     "id": {
                       "type": "string",
                       "pattern": "^app_[\\s\\S]+$",
@@ -20688,14 +20721,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -20802,6 +20828,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -21085,7 +21117,7 @@
             }
           },
           "422": {
-            "description": "The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid",
+            "description": "Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid",
             "content": {
               "application/json": {
                 "schema": {
@@ -21125,7 +21157,7 @@
             }
           },
           "503": {
-            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | SourceUnavailable | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -21171,13 +21203,17 @@
                               },
                               "content": {
                                 "type": "string",
-                                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                 "description": "The file's bytes, standard base64."
                               },
                               "encoding": {
                                 "type": "string",
-                                "enum": [
-                                  "base64"
+                                "allOf": [
+                                  {
+                                    "enum": [
+                                      "base64"
+                                    ]
+                                  }
                                 ]
                               }
                             },
@@ -21243,13 +21279,17 @@
                             },
                             "content": {
                               "type": "string",
-                              "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                              "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                               "description": "The file's bytes, standard base64."
                             },
                             "encoding": {
                               "type": "string",
-                              "enum": [
-                                "base64"
+                              "allOf": [
+                                {
+                                  "enum": [
+                                    "base64"
+                                  ]
+                                }
                               ]
                             }
                           },
@@ -22945,14 +22985,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -23059,6 +23092,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -23207,6 +23246,12 @@
                       "type": "string",
                       "pattern": "^app_[\\s\\S]+$",
                       "description": "App ID, such as app_…, from the app's `id`. An app's slug or name is not accepted."
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     }
                   },
                   "required": [
@@ -23746,7 +23791,7 @@
                                 },
                                 "content": {
                                   "type": "string",
-                                  "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                  "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                   "description": "The file's bytes, standard base64."
                                 },
                                 "encoding": {
@@ -23818,7 +23863,7 @@
                               },
                               "content": {
                                 "type": "string",
-                                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                 "description": "The file's bytes, standard base64."
                               },
                               "encoding": {
@@ -26335,14 +26380,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -26449,6 +26487,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -26596,7 +26640,7 @@
             }
           },
           "422": {
-            "description": "The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid",
+            "description": "Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit. | AccountSelectionInvalid",
             "content": {
               "application/json": {
                 "schema": {
@@ -26636,7 +26680,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -28331,14 +28375,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -28445,6 +28482,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -35432,14 +35475,7 @@
                             "hosts": {
                               "type": "array",
                               "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "string"
-                                  }
-                                ]
+                                "type": "string"
                               }
                             }
                           },
@@ -37033,14 +37069,7 @@
                                         "hosts": {
                                           "type": "array",
                                           "items": {
-                                            "anyOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "string"
-                                              }
-                                            ]
+                                            "type": "string"
                                           }
                                         }
                                       },
@@ -37147,6 +37176,12 @@
                           },
                           "hostDeployment": {
                             "type": "string"
+                          },
+                          "deleting": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           },
                           "createdAt": {
                             "type": "string"
@@ -38493,6 +38528,40 @@
                               "type": "null"
                             }
                           ]
+                        },
+                        "ownClient": {
+                          "type": "object",
+                          "properties": {
+                            "scopes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "userScopes": {
+                              "type": "array",
+                              "items": {
+                                "type": "string"
+                              }
+                            },
+                            "current": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            },
+                            "uncertain": {
+                              "type": "boolean",
+                              "enum": [
+                                true
+                              ]
+                            }
+                          },
+                          "required": [
+                            "scopes",
+                            "userScopes"
+                          ],
+                          "additionalProperties": false
                         },
                         "chooseAgain": {
                           "type": "boolean",
@@ -40271,14 +40340,7 @@
                             "hosts": {
                               "type": "array",
                               "items": {
-                                "anyOf": [
-                                  {
-                                    "type": "string"
-                                  },
-                                  {
-                                    "type": "string"
-                                  }
-                                ]
+                                "type": "string"
                               }
                             }
                           },
@@ -48568,14 +48630,7 @@
                                         "hosts": {
                                           "type": "array",
                                           "items": {
-                                            "anyOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "string"
-                                              }
-                                            ]
+                                            "type": "string"
                                           }
                                         }
                                       },
@@ -48683,6 +48738,12 @@
                           "hostDeployment": {
                             "type": "string"
                           },
+                          "deleting": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
+                          },
                           "createdAt": {
                             "type": "string"
                           }
@@ -48700,6 +48761,13 @@
                         ],
                         "additionalProperties": false
                       }
+                    },
+                    "deploymentsUnread": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Some apps' deployment state could not be read."
                     },
                     "accounts": {
                       "type": "array",
@@ -49968,6 +50036,13 @@
                   "properties": {
                     "pendingApp": {
                       "type": "boolean"
+                    },
+                    "deploymentsUnread": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ],
+                      "description": "Some apps' deployment state could not be read."
                     },
                     "apps": {
                       "type": "array",
@@ -51549,14 +51624,7 @@
                                             "hosts": {
                                               "type": "array",
                                               "items": {
-                                                "anyOf": [
-                                                  {
-                                                    "type": "string"
-                                                  },
-                                                  {
-                                                    "type": "string"
-                                                  }
-                                                ]
+                                                "type": "string"
                                               }
                                             }
                                           },
@@ -51663,6 +51731,12 @@
                               },
                               "hostDeployment": {
                                 "type": "string"
+                              },
+                              "deleting": {
+                                "type": "boolean",
+                                "enum": [
+                                  true
+                                ]
                               },
                               "createdAt": {
                                 "type": "string"
@@ -53188,14 +53262,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -53253,8 +53320,7 @@
                                     "type": "string",
                                     "enum": [
                                       "client_rejected",
-                                      "address_gone",
-                                      "one_password"
+                                      "address_gone"
                                     ]
                                   }
                                 },
@@ -56620,8 +56686,7 @@
                                       "type": "string",
                                       "enum": [
                                         "client_rejected",
-                                        "address_gone",
-                                        "one_password"
+                                        "address_gone"
                                       ]
                                     },
                                     "cause": {
@@ -61918,14 +61983,7 @@
                                         "hosts": {
                                           "type": "array",
                                           "items": {
-                                            "anyOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "string"
-                                              }
-                                            ]
+                                            "type": "string"
                                           }
                                         }
                                       },
@@ -62032,6 +62090,12 @@
                           },
                           "hostDeployment": {
                             "type": "string"
+                          },
+                          "deleting": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           },
                           "createdAt": {
                             "type": "string"
@@ -63917,14 +63981,7 @@
                                         "hosts": {
                                           "type": "array",
                                           "items": {
-                                            "anyOf": [
-                                              {
-                                                "type": "string"
-                                              },
-                                              {
-                                                "type": "string"
-                                              }
-                                            ]
+                                            "type": "string"
                                           }
                                         }
                                       },
@@ -64031,6 +64088,12 @@
                           },
                           "hostDeployment": {
                             "type": "string"
+                          },
+                          "deleting": {
+                            "type": "boolean",
+                            "enum": [
+                              true
+                            ]
                           },
                           "createdAt": {
                             "type": "string"
@@ -66365,14 +66428,7 @@
                                     "hosts": {
                                       "type": "array",
                                       "items": {
-                                        "anyOf": [
-                                          {
-                                            "type": "string"
-                                          },
-                                          {
-                                            "type": "string"
-                                          }
-                                        ]
+                                        "type": "string"
                                       }
                                     }
                                   },
@@ -66479,6 +66535,12 @@
                       },
                       "hostDeployment": {
                         "type": "string"
+                      },
+                      "deleting": {
+                        "type": "boolean",
+                        "enum": [
+                          true
+                        ]
                       },
                       "createdAt": {
                         "type": "string"
@@ -66620,7 +66682,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -66660,7 +66722,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68292,14 +68354,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -68406,6 +68461,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -68546,7 +68607,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68586,7 +68647,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -68635,13 +68696,17 @@
                               },
                               "content": {
                                 "type": "string",
-                                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                 "description": "The file's bytes, standard base64."
                               },
                               "encoding": {
                                 "type": "string",
-                                "enum": [
-                                  "base64"
+                                "allOf": [
+                                  {
+                                    "enum": [
+                                      "base64"
+                                    ]
+                                  }
                                 ]
                               }
                             },
@@ -68707,13 +68772,17 @@
                             },
                             "content": {
                               "type": "string",
-                              "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                              "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                               "description": "The file's bytes, standard base64."
                             },
                             "encoding": {
                               "type": "string",
-                              "enum": [
-                                "base64"
+                              "allOf": [
+                                {
+                                  "enum": [
+                                    "base64"
+                                  ]
+                                }
                               ]
                             }
                           },
@@ -68986,7 +69055,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -69026,7 +69095,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -69129,13 +69198,17 @@
                                 },
                                 "content": {
                                   "type": "string",
-                                  "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                  "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                   "description": "The file's bytes, standard base64."
                                 },
                                 "encoding": {
                                   "type": "string",
-                                  "enum": [
-                                    "base64"
+                                  "allOf": [
+                                    {
+                                      "enum": [
+                                        "base64"
+                                      ]
+                                    }
                                   ]
                                 }
                               },
@@ -69201,13 +69274,17 @@
                               },
                               "content": {
                                 "type": "string",
-                                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                 "description": "The file's bytes, standard base64."
                               },
                               "encoding": {
                                 "type": "string",
-                                "enum": [
-                                  "base64"
+                                "allOf": [
+                                  {
+                                    "enum": [
+                                      "base64"
+                                    ]
+                                  }
                                 ]
                               }
                             },
@@ -69596,7 +69673,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -69636,7 +69713,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70120,7 +70197,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70160,7 +70237,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70395,7 +70472,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70435,7 +70512,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70677,7 +70754,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70717,7 +70794,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -70764,13 +70841,17 @@
                               },
                               "content": {
                                 "type": "string",
-                                "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                 "description": "The file's bytes, standard base64."
                               },
                               "encoding": {
                                 "type": "string",
-                                "enum": [
-                                  "base64"
+                                "allOf": [
+                                  {
+                                    "enum": [
+                                      "base64"
+                                    ]
+                                  }
                                 ]
                               }
                             },
@@ -70836,13 +70917,17 @@
                             },
                             "content": {
                               "type": "string",
-                              "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                              "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                               "description": "The file's bytes, standard base64."
                             },
                             "encoding": {
                               "type": "string",
-                              "enum": [
-                                "base64"
+                              "allOf": [
+                                {
+                                  "enum": [
+                                    "base64"
+                                  ]
+                                }
                               ]
                             }
                           },
@@ -70983,6 +71068,24 @@
                     "app": {
                       "type": "object",
                       "properties": {
+                        "format": {
+                          "type": "object",
+                          "properties": {
+                            "name": {
+                              "type": "string",
+                              "minLength": 1
+                            },
+                            "summary": {
+                              "type": "string"
+                            }
+                          },
+                          "required": [
+                            "name",
+                            "summary"
+                          ],
+                          "additionalProperties": false,
+                          "description": "The app format this deploy built, as Executor recorded it."
+                        },
                         "id": {
                           "type": "string",
                           "pattern": "^app_[\\s\\S]+$",
@@ -72541,14 +72644,7 @@
                                       "hosts": {
                                         "type": "array",
                                         "items": {
-                                          "anyOf": [
-                                            {
-                                              "type": "string"
-                                            },
-                                            {
-                                              "type": "string"
-                                            }
-                                          ]
+                                          "type": "string"
                                         }
                                       }
                                     },
@@ -72655,6 +72751,12 @@
                         },
                         "hostDeployment": {
                           "type": "string"
+                        },
+                        "deleting": {
+                          "type": "boolean",
+                          "enum": [
+                            true
+                          ]
                         },
                         "createdAt": {
                           "type": "string"
@@ -73022,7 +73124,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -73062,7 +73164,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -73107,13 +73209,17 @@
                                   },
                                   "content": {
                                     "type": "string",
-                                    "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                    "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                     "description": "The file's bytes, standard base64."
                                   },
                                   "encoding": {
                                     "type": "string",
-                                    "enum": [
-                                      "base64"
+                                    "allOf": [
+                                      {
+                                        "enum": [
+                                          "base64"
+                                        ]
+                                      }
                                     ]
                                   }
                                 },
@@ -73179,13 +73285,17 @@
                                 },
                                 "content": {
                                   "type": "string",
-                                  "pattern": "^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$",
+                                  "pattern": "^[A-Za-z0-9+/]*={0,2}$",
                                   "description": "The file's bytes, standard base64."
                                 },
                                 "encoding": {
                                   "type": "string",
-                                  "enum": [
-                                    "base64"
+                                  "allOf": [
+                                    {
+                                      "enum": [
+                                        "base64"
+                                      ]
+                                    }
                                   ]
                                 }
                               },
@@ -74895,14 +75005,7 @@
                                   "hosts": {
                                     "type": "array",
                                     "items": {
-                                      "anyOf": [
-                                        {
-                                          "type": "string"
-                                        },
-                                        {
-                                          "type": "string"
-                                        }
-                                      ]
+                                      "type": "string"
                                     }
                                   }
                                 },
@@ -75009,6 +75112,12 @@
                     },
                     "hostDeployment": {
                       "type": "string"
+                    },
+                    "deleting": {
+                      "type": "boolean",
+                      "enum": [
+                        true
+                      ]
                     },
                     "createdAt": {
                       "type": "string"
@@ -75149,7 +75258,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -75189,7 +75298,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -75455,7 +75564,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -75495,7 +75604,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -75724,7 +75833,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -75764,7 +75873,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -76548,7 +76657,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -76588,7 +76697,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -77376,7 +77485,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -77416,7 +77525,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -77731,7 +77840,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -77771,7 +77880,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78004,7 +78113,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78044,7 +78153,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78295,7 +78404,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78335,7 +78444,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78616,7 +78725,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -78656,7 +78765,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79446,7 +79555,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79486,7 +79595,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79692,7 +79801,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79732,7 +79841,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79953,7 +80062,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -79993,7 +80102,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80224,7 +80333,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80264,7 +80373,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80486,7 +80595,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80526,7 +80635,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80720,7 +80829,7 @@
             }
           },
           "422": {
-            "description": "AccountSelectionInvalid | The build failed: no version was retained, no new app was created, and an existing app's active version is unchanged. Identified by (owner, name) because a first deploy has no app id yet. `message` describes the failing stage, source location and underlying error, such as compiler output or the error the app raised while declaring its requirements. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
+            "description": "AccountSelectionInvalid | Executor could not complete this operation normally. Unless the answer says otherwise, it may have made the app, run its code or migrations, or made the new version live: check the app before you deploy again. Identified by (owner, name). `message` describes the underlying error, such as compiler output or the error the app raised while declaring its requirements, with the failing stage and source location when available. Builds bind no accounts, so it holds no credentials. | This app's build needed more memory than Executor currently allows. No new version was activated. Executor already retried with less memory, so the same source is unlikely to build. Move large data from .ts files into .json files that server code imports, or import less of a large package. We plan to raise this limit.",
             "content": {
               "application/json": {
                 "schema": {
@@ -80760,7 +80869,7 @@
             }
           },
           "503": {
-            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
+            "description": "SourceUnavailable | Executor could not check the setup help for the raw HTML, images and links it refuses. It never saves help unchecked, so nothing changed. Try again in a moment. | Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again. | Executor could not verify your sign-in session. Try again. If this continues, copy the fix prompt into your agent to investigate the session check.",
             "content": {
               "application/json": {
                 "schema": {
@@ -82462,7 +82571,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Migrations the app's database has run that the active version's source lacks, or null: a deploy stopped after its migrations ran and before it was made active. The active version keeps running over the newer schema. A deploy whose source has these migrations clears it."
+                          "description": "Migrations that a deploy ran on the app's database before it stopped, or null. The version it deployed may be live. If an older version is active, its source may lack them. The next deploy that goes live clears it."
                         },
                         "startFailure": {
                           "anyOf": [
@@ -84973,7 +85082,7 @@
                               "type": "null"
                             }
                           ],
-                          "description": "Migrations the app's database has run that the active version's source lacks, or null: a deploy stopped after its migrations ran and before it was made active. The active version keeps running over the newer schema. A deploy whose source has these migrations clears it."
+                          "description": "Migrations that a deploy ran on the app's database before it stopped, or null. The version it deployed may be live. If an older version is active, its source may lack them. The next deploy that goes live clears it."
                         },
                         "startFailure": {
                           "anyOf": [
@@ -87863,7 +87972,7 @@
           "recovery"
         ],
         "additionalProperties": false,
-        "description": "Executor's app host did not finish this deploy, so the new version was not activated. The reason says which step failed, what came back, and whether the new version's migrations had already changed the app's database. Only a deploy of an app built with apps 2 or later reaches the app host, so only such a deploy answers this. Try the deploy again in a moment."
+        "description": "Executor could not complete this deploy normally. The app's code or its migrations may have run, and the new version may be live. The reason says which step failed and what came back, when available. Only a deploy of an app built with apps 2 or later answers this. Check what this deploy did before you deploy again."
       },
       "MarkdownUnavailableEncoded": {
         "type": "object",
@@ -89870,14 +89979,7 @@
                     "hosts": {
                       "type": "array",
                       "items": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "string"
-                          }
-                        ]
+                        "type": "string"
                       }
                     }
                   },
@@ -91243,14 +91345,7 @@
                     "hosts": {
                       "type": "array",
                       "items": {
-                        "anyOf": [
-                          {
-                            "type": "string"
-                          },
-                          {
-                            "type": "string"
-                          }
-                        ]
+                        "type": "string"
                       }
                     }
                   },
@@ -91898,8 +91993,7 @@
             "type": "string",
             "enum": [
               "client_rejected",
-              "address_gone",
-              "one_password"
+              "address_gone"
             ]
           },
           "cause": {
@@ -96021,8 +96115,7 @@
             "type": "string",
             "enum": [
               "client_rejected",
-              "address_gone",
-              "one_password"
+              "address_gone"
             ]
           },
           "cause": {
